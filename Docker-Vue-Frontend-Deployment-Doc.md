@@ -25,7 +25,7 @@
 npm run build
 ```
 
-![image-20181016233945023](img/1.png)
+![image-20181016233945023](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/blob/master/img/1.png?raw=true)
 
 * 如果打包成功，会在根目录下生成一个dist文件夹。
 
