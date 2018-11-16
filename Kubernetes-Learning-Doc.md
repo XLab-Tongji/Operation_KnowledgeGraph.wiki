@@ -15,7 +15,7 @@
 
 **架构图**
 
-![image](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/blob/master/img/k8s_arche.png?raw=true)
+![image](./images/k8s_arche.png)
 
 **核心组件**
 
@@ -37,7 +37,7 @@
 
 ## K8s对象模型
 
-![image-object](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/blob/master/img/k8s_object.png?raw=true)
+![image-object](./images/k8s_object.png)
 
 **Namespace**
 
