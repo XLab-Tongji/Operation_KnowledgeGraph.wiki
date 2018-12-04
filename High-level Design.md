@@ -25,9 +25,7 @@
 
 ## Deployment Topology (部署结构)
 
-Deployment Topology shows how the whole project is deployed in the physical environment, including servers, VMs/containers, networks, key components, etc. A overview picture is required to show the topology. Here is a sample picture of Deployment Topology:
-
-![deployment topology](images/outline_design/deployment_sample.png)
+![deployment topology](images/DeploymentTopology.png)
 
 ## Data Models (数据建模)
 
