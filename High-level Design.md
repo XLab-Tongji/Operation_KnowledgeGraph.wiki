@@ -49,38 +49,38 @@
 
 #### Service_Node:
 
-|   Column   |  Type  | Description |
-| :--------: | :----: | :---------: |
-|    name    | String |             |
-| nameSpace  | String |             |
-|    port    |        |             |
-| targetPort |        |             |
+|   Column   |  Type  |
+| :--------: | :----: |
+|    name    | String |
+| nameSpace  | String |
+|    port    | String |
+| targetPort | String |
 
 #### Container_Node
 
 
-|    Column     |  Type  | Description |
-| :-----------: | :----: | :---------: |
-|     name      | String |             |
-| ArrayListAdd  |        |             |
-| ArrayListDrop |        |             |
-|  volumeMount  |        |             |
+|    Column     |  Type  |
+| :-----------: | :----: |
+|     name      | String |
+| ArrayListAdd  | String |
+| ArrayListDrop | String |
+|  volumeMount  | String |
 
 #### Deployment_Node
 
 
-|    Column     |  Type  | Description |
-| :-----------: | :----: | :---------: |
-|     name      | String |             |
-|   nameSpace   | String |             |
-| containerPort |        |             |
-|     image     |        |             |
+|    Column     |  Type  |
+| :-----------: | :----: |
+|     name      | String |
+|   nameSpace   | String |
+| containerPort | String |
+|     image     | String |
 
 #### Deploy
 
-| Column |  Type  | Description |
-| :----: | :----: | :---------: |
-|  type  | String |             |
+| Column |  Type  |
+| :----: | :----: |
+|  type  | String |
 
 ## Interface Specifications （接口规约）
 
