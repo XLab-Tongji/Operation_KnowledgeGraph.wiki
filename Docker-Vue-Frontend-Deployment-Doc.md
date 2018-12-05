@@ -25,14 +25,14 @@
 npm run build
 ```
 
-![image-20181016233945023](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/blob/master/img/1.png?raw=true)
+![image-20181016233945023](images/1.png)
 
 * 如果打包成功，会在根目录下生成一个dist文件夹。
 
 ### 2 制作镜像
 
 1. 将dist文件夹下的全部内容拷贝到任一目录 **(Optional)**
-2. 在同目录下创建`Dockerfile`
+2. 在同目录下创建 `Dockerfile`
 
 ```
 FROM nginx:1.13.7
@@ -54,7 +54,7 @@ RUN /bin/bash -c 'echo init ok!!!'
 
 * 我使用ngix镜像作为基础镜像
 
-3. 在同目录下创建`default.conf`
+3. 在同目录下创建 `default.conf`
 
 ```
 server {
