@@ -31,9 +31,19 @@
 
 ### Entity-Relation Design (实体-关系设计)
 
+#### 1. Node: Deployment_Node, Container_Node, Service_Node
+
+#### Relation: deploy
+
+![](images/ER_Deploy.png)
 
 
-![](./images/ER_SCD_NoPK.png)
+
+#### 2. Node: Causation_Node
+
+#### Relation: Cause
+
+![](images/ER_Causation.png)
 
 
 
@@ -49,38 +59,61 @@
 
 #### Service_Node:
 
-|   Column   |  Type  |
-| :--------: | :----: |
-|    name    | String |
-| nameSpace  | String |
-|    port    | String |
-| targetPort | String |
+|   Column   |  Type  | Description  |
+| :--------: | :----: | :----------: |
+|    name    | String | name of node |
+| nameSpace  | String |              |
+|    port    | String | port of node |
+| targetPort | String |              |
+|    type    | String | type of node |
 
 #### Container_Node
 
 
-|    Column     |  Type  |
-| :-----------: | :----: |
-|     name      | String |
-| ArrayListAdd  | String |
-| ArrayListDrop | String |
-|  volumeMount  | String |
+|    Column     |  Type  | Description  |
+| :-----------: | :----: | :----------: |
+|     name      | String | name of node |
+| ArrayListAdd  | String |              |
+| ArrayListDrop | String |              |
+|  volumeMount  | String |              |
+|     type      | String | type of node |
 
 #### Deployment_Node
 
 
-|    Column     |  Type  |
-| :-----------: | :----: |
-|     name      | String |
-|   nameSpace   | String |
-| containerPort | String |
-|     image     | String |
+|    Column     |  Type  |    Description    |
+| :-----------: | :----: | :---------------: |
+|     name      | String |   name of node    |
+|   nameSpace   | String |                   |
+| containerPort | String | port of container |
+|     image     | String |                   |
+|     type      | String |   type of node    |
 
 #### Deploy
 
-| Column |  Type  |
-| :----: | :----: |
-|  type  | String |
+| Column |  Type  |   Description    |
+| :----: | :----: | :--------------: |
+|  type  | String | type of relation |
+
+#### Node: Causation_Node
+
+#### Relation: Cause
+
+![](./images/ER_Cause.png)
+
+#### Causation_Node
+
+| Column |  Type  | Description  |
+| :----: | :----: | :----------: |
+|  name  | String | name of node |
+|  type  | String | type of node |
+
+#### Cause
+
+| Column |  Type  |   Description    |
+| :----: | :----: | :--------------: |
+|  type  | String | type of relation |
+
 
 ## Interface Specifications （接口规约）
 
