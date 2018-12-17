@@ -2,15 +2,27 @@
 
 ## Prototype Design (原型设计)
 
+- Home Page
+
 ![image-20181105170051077](./images/mockup-main.png)
+
+- Signed Page
 
 ![image-20181105170123596](./images/mockup-signed.png)
 
+- Sidebar
+
 ![image-20181105170133997](./images/mockup-sidebar.png)
+
+- Sidebar
 
 ![image-20181112213235889](./images/mockup-newsidebar.png)
 
+- Knowledge Graph
+
 ![image-20181105185311561](./images/mockup-graph.png)
+
+- Data Set Graph
 
 ![image-20181112213111277](./images/mockup-TimeSeries.png)
 
