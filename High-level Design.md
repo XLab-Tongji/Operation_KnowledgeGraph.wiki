@@ -43,31 +43,21 @@
 
 ### Entity-Relation Design (实体-关系设计)
 
-#### 1. Node: Deployment_Node, Container_Node, Service_Node
 
-#### Relation: deploy
 
 ![](images/ER_Deploy.png)
 
 
 
-#### 2. Node: Causation_Node
 
-#### Relation: Cause
 
-![](images/ER_Causation.png)
+<center><img src="images/ER_Causation.png" width="460px"></center>
 
 
 
 ### Database Design (数据库设计)
 
 基于图形数据库 **Neog4j** 进行数据库设计，以“节点空间”来表达领域数据——相对于传统的模型表、行和列来说，节点空间是很多节点、关系和属性（键值对）构成的网络。
-
-#### Node: Deployment_Node, Container_Node, Service_Node
-
-#### Relation: deploy
-
-![deployment_container_service](./images/DB_Deploy.png)
 
 #### Service_Node:
 
@@ -101,17 +91,11 @@
 |     image     | String |                   |
 |     type      | String |   type of node    |
 
-#### Deploy
+#### Relation
 
 | Column |  Type  |   Description    |
 | :----: | :----: | :--------------: |
 |  type  | String | type of relation |
-
-#### Node: Causation_Node
-
-#### Relation: Cause
-
-![](./images/ER_Cause.png)
 
 #### Causation_Node
 
@@ -120,12 +104,29 @@
 |  name  | String | name of node |
 |  type  | String | type of node |
 
-#### Cause
 
-| Column |  Type  |   Description    |
-| :----: | :----: | :--------------: |
-|  type  | String | type of relation |
+#### Dateset
 
+| Column |  Type  |      Description      |
+| :----: | :----: | :-------------------: |
+|  name  | String |     name of node      |
+|  type  | String |     type of node      |
+|  path  | String | path of the .csv file |
+|  from  | String |                       |
+|   to   | String |                       |
+
+#### Metric
+
+| Column |  Type  | Description  |
+| :----: | :----: | :----------: |
+|  name  | String | name of node |
+
+#### System
+
+| Column |  Type  | Description  |
+| :----: | :----: | :----------: |
+|  name  | String | name of node |
+|  type  | String | type of node |
 
 ## Interface Specifications （接口规约）
 
