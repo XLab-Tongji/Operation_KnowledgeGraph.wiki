@@ -43,17 +43,7 @@
 
 ### Entity-Relation Design (实体-关系设计)
 
-
-
-![](images/ER_Deploy.png)
-
-
-
-
-
-<center><img src="images/ER_Causation.png" width="460px"></center>
-
-
+![](images/ER_center_V.png)
 
 ### Database Design (数据库设计)
 
