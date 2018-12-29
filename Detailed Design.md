@@ -1,6 +1,11 @@
 # Detailed Design (详细设计规约)
 
-*(Note: Not all sections are required, just need to select some necessary sections according to your project.)*
+- [ ] 包设计
+- [ ] 算法设计
+
+
+
+(Note: Not all sections are required, just need to select some necessary sections according to your project.)*
 
 
 
@@ -94,4 +99,4 @@ the student name
 
 GeneralExpection
 
---- 
+---

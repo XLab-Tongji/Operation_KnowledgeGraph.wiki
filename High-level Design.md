@@ -1,5 +1,7 @@
 # High-level Design (概要设计规约)
 
+- [ ] 接口设计
+
 ## Prototype Design (原型设计)
 
 - Home Page

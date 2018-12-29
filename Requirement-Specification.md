@@ -1,5 +1,10 @@
 # Requirement Specification (需求规约)
 
+- [x] 将「目标 URL 地址输入」改成「获取目标系统部署数据」的图和说明
+- [x] 手工输入的修改
+- [x] 删除「查看信息」中的「展示信息」
+- [ ] 其余三个系统和用例的连线
+
 ## Project Introduction (项目介绍)
 
 知识图谱（Knowledge Graph）是一种结构化数据的处理方法，它涉及知识的提取、表示、存储、检索等一系列技术。从渊源上讲，它是知识表示与推理、数据库、信息检索、自然语言处理等多种技术发展的融合。
@@ -18,7 +23,7 @@
 
 
 
-![Use Case](./images/RS_UseCase.png)
+![Use-Case](./images/RS_UseCase.png)
 
 ------
 
@@ -84,19 +89,11 @@ InputDataUC2
 ##### Basic Flow
 
 1. 如果运维人员选择通过文件输入，跳转到用例“文件输入”
-2. 否则跳转到用例”目标URL地址输入“
+2. 否则跳转到用例”获取目标系统部署数据“
 
 ##### Alternative Flow
 
 1. 运维人员可以在任意时刻退出系统
-
-#### Post-Condition
-
-无
-
-#### Exceptions (Optional)
-
-无
 
 ------
 
@@ -128,13 +125,25 @@ InputDataUC3
 
    A. 选取文件
 
-   B. 确定上传到服务器
+   B. 输入系统名称
+
+   C. 确定上传到服务器
 
 3. 否则，如果选择上传csv数据集文件
 
    A. 选取文件
 
-   B. 确定上传到服务器
+   B. 选择系统
+
+   C. 确定上传到服务器
+
+4. 否则，如果选择上传json服务调用关系文件
+
+   A. 选取文件
+
+   B. 选择系统
+
+   C. 确定上传到服务器
 
 ##### Alternative Flow
 
@@ -148,15 +157,13 @@ InputDataUC3
 
 如果yaml部署文件上传成功，系统将自动提取节点间的关系；
 
-如果csv数据集上传成功，系统将自动提取性能与数据集列间的关系。
+如果csv数据集上传成功，系统将自动提取性能与数据集列间的关系；
 
-#### Exceptions (Optional)
-
-无
+如果json服务调用关系文件上传成功，系统将自动提取节点间的关系；
 
 ------
 
-### 用例名称: _目标URL地址输入_
+### 用例名称: _获取目标系统部署数据_
 
 #### 用例编号
 
@@ -164,7 +171,7 @@ InputDataUC4
 
 #### Description
 
-该用例允许运维人员输入目标URL地址
+该用例允许运维人员获取目标系统部署数据
 
 #### Participants
 
@@ -172,29 +179,22 @@ InputDataUC4
 
 #### Pre-condition 
 
-运维人成功登入系统
+运维人员成功登入系统
 
 #### Process Flow
 
 ##### Basic Flow
 
-1. 运维人员输入目标地址URL
+1. 运维人员选择元素
+2. 确定已选择的元素
 
 ##### Alternative Flow
 
   1a. 运维人员退出系统
 
-  1b. 输入了无效的URL
-
 #### Post-Condition
 
-如果URL输入正确，系统将自动提取pods与节点间的关系
-
-#### Exceptions (Optional)
-
-无
-
->到此。
+获取目标系统部署数据，系统将自动提取pods与节点间的关系。
 
 ------
 
@@ -206,33 +206,33 @@ InputDataUC5
 
 #### Description
 
-该用例允许管理员使用自动化信息输入
+该用例允许运维人员使用手工输入
 
 #### Participants
 
-管理员
+运维人员
 
 #### Pre-condition 
 
-管理员成功登入系统
+运维人员成功登入系统
 
 #### Process Flow
 
 ##### Basic Flow
 
-1. 管理员选择通过文件输入，跳转到用例“文件输入”
+1. 选择数据集
+2. 输入实体名称
+3. 选择属性名称
+4. 输入关系
+5. 确认添加关系
 
 ##### Alternative Flow
 
-1. 管理员可以在任意时刻退出系统
+1. 运维人员可以在任意时刻退出系统
 
 #### Post-Condition
 
-无
-
-#### Exceptions (Optional)
-
-无
+如果 basic flow 执行成功，则添加了一组实体与属性的关系
 
 ------
 
@@ -240,63 +240,57 @@ InputDataUC5
 
 #### 用例编号
 
-InputDataUC2
+InputDataUC6
 
 #### Description
 
-该用例允许管理员使用自动化信息输入
+该用例允许运维人员查看信息
 
 #### Participants
 
-管理员
+运维人员
 
 #### Pre-condition 
 
-管理员成功登入系统
+运维人员成功登入系统
 
 #### Process Flow
 
 ##### Basic Flow
 
-1. 管理员选择通过文件输入，跳转到用例“文件输入”
+1. 如果选择查看实体/关系信息，跳转到「查看实体/关系信息」子用例
+2. 如果选择查看因果分析图，跳转到「查看因果分析图」子用例
+3. 如果选择查看时间序列图，跳转到「查看时间序列图」子用例
 
 ##### Alternative Flow
 
 1. 管理员可以在任意时刻退出系统
-
-#### Post-Condition
-
-无
-
-#### Exceptions (Optional)
-
-无
 
 ------
 
-### 用例名称: _选择运维决策问题_
+### 用例名称: _查看实体/关系信息_
 
 #### 用例编号
 
-InputDataUC2
+InputDataUC7
 
 #### Description
 
-该用例允许管理员使用自动化信息输入
+该用例允许运维人员查看实体/关系信息
 
 #### Participants
 
-管理员
+运维人员
 
 #### Pre-condition 
 
-管理员成功登入系统
+运维人员成功登入系统
 
 #### Process Flow
 
 ##### Basic Flow
 
-1. 管理员选择通过文件输入，跳转到用例“文件输入”
+1. 选择实体类型
 
 ##### Alternative Flow
 
@@ -304,9 +298,75 @@ InputDataUC2
 
 #### Post-Condition
 
-无
+包含选择实体的实体/关系图展示
 
-#### Exceptions (Optional)
+------
 
-无
+### 用例名称: _查看因果分析图_
 
+#### 用例编号
+
+InputDataUC8
+
+#### Description
+
+该用例允许运维人员查看因果分析图
+
+#### Participants
+
+运维人员
+
+#### Pre-condition 
+
+运维人员成功登入系统
+
+#### Process Flow
+
+##### Basic Flow
+
+1. 上传数据集文件
+2. 选择因果搜索的前提条件
+3. 提交
+
+##### Alternative Flow
+
+1. 管理员可以在任意时刻退出系统
+
+#### Post-Condition
+
+如果数据集符合要求，将展示因果分析图；如果数据集不符合要求，因果分析图展示不成功。
+
+------
+
+### 用例名称: _查看时间序列图_
+
+#### 用例编号
+
+InputDataUC9
+
+#### Description
+
+该用例允许运维人员查看时间序列图
+
+#### Participants
+
+运维人员
+
+#### Pre-condition 
+
+运维人员成功登入系统
+
+#### Process Flow
+
+##### Basic Flow
+
+1. 选择数据集
+2. 选择数据
+
+##### Alternative Flow
+
+1. 管理员可以在任意时刻退出系统
+
+#### Post-Condition
+
+数据随时间的走势图将展示
