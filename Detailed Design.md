@@ -2,7 +2,7 @@
 
 - [x] 时序图
 - [x] 包图/类图
-- [ ] 算法设计（没有可以直接删掉）
+- [x] 算法设计（没有可以直接删掉）
 
 ## Process Flow Design （过程流设计）
 
@@ -29,16 +29,6 @@
 #### 用例：查看时间序列图
 
 ![uploadYaml](./images/detailed-design/sequence/seq_viewTimeSerial.png)
-
-## Algorithm Design (算法设计)
-
-In some projects there will be some complicated algorithms. This section is used for the specification of the algorithm including the following information (all of these items are optional) :
-
-- backgroud (surveys or proto-algorithm introduction)
-- algorithm framework (flowchart of pseudocde)
-- dataset
-- dimensions & weight
-- key steps
 
 ## Class Design (类设计)
 
