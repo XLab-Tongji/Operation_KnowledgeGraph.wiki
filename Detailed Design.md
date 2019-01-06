@@ -1,9 +1,5 @@
 # Detailed Design (详细设计规约)
 
-- [x] 时序图
-- [x] 包图/类图
-- [x] 算法设计（没有可以直接删掉）
-
 ## Process Flow Design （过程流设计）
 
 #### 用例: 上传 yaml 部署文件
@@ -36,7 +32,9 @@
 
 ![package](./images/detailed-design/class/package.png)
 
+### Overall
 
+![overall](images/detailed-design/class/cla_.png)
 
 ### File Upload Module
 

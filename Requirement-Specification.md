@@ -1,10 +1,5 @@
 # Requirement Specification (需求规约)
 
-- [x] 将「目标 URL 地址输入」改成「获取目标系统部署数据」的图和说明
-- [x] 手工输入的修改
-- [x] 删除「查看信息」中的「展示信息」
-- [ ] 其余三个系统和用例的连线
-
 ## Project Introduction (项目介绍)
 
 知识图谱（Knowledge Graph）是一种结构化数据的处理方法，它涉及知识的提取、表示、存储、检索等一系列技术。从渊源上讲，它是知识表示与推理、数据库、信息检索、自然语言处理等多种技术发展的融合。
@@ -119,6 +114,8 @@ InputDataUC3
 
 ##### Basic Flow
 
+![](images/flow-diagram/flow-uploadFile.png)
+
 1. 运维人员选择通过文件输入
 
 2. 如果选择上传yaml部署文件
@@ -219,6 +216,8 @@ InputDataUC5
 #### Process Flow
 
 ##### Basic Flow
+
+![](images/flow-diagram/flow-inputRel.png)
 
 1. 选择数据集
 2. 输入实体名称

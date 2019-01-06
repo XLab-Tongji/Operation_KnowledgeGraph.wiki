@@ -1,8 +1,5 @@
 # High-level Design (概要设计规约)
 
-- [x] 接口规约
-- [x] 实体关系图修改
-
 ## Prototype Design (原型设计)
 
 - Home Page
