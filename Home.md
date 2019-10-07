@@ -16,3 +16,5 @@
 - [Neo4j Learning Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Neo4j-Learning-Doc)
 - [Kubernetes Learning Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Kubernetes-Learning-Doc)
 - [KG Reasoning Learning Doc](https://blog.csdn.net/pelhans/article/details/80091322)
+- [neo4j及其它图形数据库分布式调研报告]()
+- [MongoDB Distribution Learning Doc]()
