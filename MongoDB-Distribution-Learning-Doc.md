@@ -36,7 +36,7 @@ MongoDB集群包括一定数量的mongod（分片存储数据）、mongos（路�
 ### Replica Set部署
 部署一个三节点的 Replica Set。
 
-![Replica Set](./images/replica-set-read-write-operations-primary.bakedsvg.svg?raw=true)
+![Replica Set](./images/replica-set-read-write-operations-primary.png?raw=true)
 
 首先，为每个 mongod 实例创建它自己的 dbpath。
 
