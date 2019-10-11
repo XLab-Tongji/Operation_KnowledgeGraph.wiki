@@ -13,3 +13,4 @@
 - [Docker Learning Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Docker-Learning-Doc)
 - [Neo4j Learning Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Neo4j-Learning-Doc)
 - [Kubernetes Learning Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Kubernetes-Learning-Doc)
+- [Nginx Learning Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Nginx-Learning-Doc)
