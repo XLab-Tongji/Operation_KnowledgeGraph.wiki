@@ -22,9 +22,9 @@
 
 ![image-20181105185311561](./images/mockup-graph.png)
 
-- Data Set Graph
+- algorithm display page
 
-![image-20181112213111277](./images/mockup-TimeSeries.png)
+![image-20181112213111277](./images/algorithm-Display.png)
 
 ## Business Architecture (业务架构)
 
