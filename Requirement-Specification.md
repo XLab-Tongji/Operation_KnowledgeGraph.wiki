@@ -112,7 +112,7 @@ InputDataUC3
 
 ##### Basic Flow
 
-<img src="images/flow-diagram/Flow_uploadFile.png" alt="Flow_uploadFile" style="zoom: 33%;" />
+<img src="images/flow-diagram/Flow_uploadFile.png" alt="Flow_uploadFile" style="zoom: 25%;" />
 
 1. 运维人员选择通过文件输入
 
@@ -190,7 +190,7 @@ InputDataUC5
 
 ##### Basic Flow
 
-<img src="https://tva1.sinaimg.cn/large/006tNbRwgy1gaf8lov3moj30s610cgnd.jpg" alt="Flow_inputRel" style="zoom:33%;" />
+<img src="https://tva1.sinaimg.cn/large/006tNbRwgy1gaf8lov3moj30s610cgnd.jpg" alt="Flow_inputRel" style="zoom: 25%;" />
 
 1. 选择环境类型
 2. 输入环境名称
