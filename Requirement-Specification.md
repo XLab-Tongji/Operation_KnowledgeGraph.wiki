@@ -112,49 +112,24 @@ InputDataUC3
 
 ##### Basic Flow
 
-![](images/flow-diagram/flow-uploadFile.png)
+<img src="images/flow-diagram/Flow_uploadFile.png" alt="Flow_uploadFile" style="zoom: 33%;" />
 
 1. 运维人员选择通过文件输入
 
-2. 如果选择上传yaml部署文件
+4. 上传json文件
 
    A. 选取文件
 
-   B. 输入系统名称
-
-   C. 确定上传到服务器
-
-3. 否则，如果选择上传csv数据集文件
-
-   A. 选取文件
-
-   B. 选择系统
-
-   C. 确定上传到服务器
-
-4. 否则，如果选择上传json服务调用关系文件
-
-   A. 选取文件
-
-   B. 选择系统
-
-   C. 确定上传到服务器
+   B. 确定上传到服务器
 
 ##### Alternative Flow
 
 1. 运维人员可以在任意时刻退出系统
-
-  2a. 服务器故障，上传失败
-
-  3a. 服务器故障，上传失败
+2. 服务器故障，上传失败
 
 #### Post-Condition
 
-如果yaml部署文件上传成功，系统将自动提取节点间的关系；
-
-如果csv数据集上传成功，系统将自动提取性能与数据集列间的关系；
-
-如果json服务调用关系文件上传成功，系统将自动提取节点间的关系；
+如果json服务调用关系文件上传成功，系统将自动提取环境信息
 
 ------
 
@@ -215,13 +190,12 @@ InputDataUC5
 
 ##### Basic Flow
 
-![](images/flow-diagram/flow-inputRel.png)
+<img src="https://tva1.sinaimg.cn/large/006tNbRwgy1gaf8lov3moj30s610cgnd.jpg" alt="Flow_inputRel" style="zoom:33%;" />
 
-1. 选择数据集
-2. 输入实体名称
-3. 选择属性名称
-4. 输入关系
-5. 确认添加关系
+1. 选择环境类型
+2. 输入环境名称
+3. 上传系统数据层文件
+5. 确认添加环境
 
 ##### Alternative Flow
 
@@ -229,7 +203,7 @@ InputDataUC5
 
 #### Post-Condition
 
-如果 basic flow 执行成功，则添加了一组实体与属性的关系
+如果 basic flow 执行成功，则添加了一个新的环境
 
 ------
 
@@ -255,9 +229,8 @@ InputDataUC6
 
 ##### Basic Flow
 
-1. 如果选择查看实体/关系信息，跳转到「查看实体/关系信息」子用例
-2. 如果选择查看因果分析图，跳转到「查看因果分析图」子用例
-3. 如果选择查看时间序列图，跳转到「查看时间序列图」子用例
+1. 如果选择查看知识图谱，跳转到「查看知识图谱」子用例
+2. 如果选择查看算法分析数据，跳转到「查看算法分析数据」子用例
 
 ##### Alternative Flow
 
@@ -265,7 +238,7 @@ InputDataUC6
 
 ------
 
-### 用例名称: _查看实体/关系信息_
+### 用例名称: 查看知识图谱
 
 #### 用例编号
 
@@ -273,7 +246,7 @@ InputDataUC7
 
 #### Description
 
-该用例允许运维人员查看实体/关系信息
+知识图谱
 
 #### Participants
 
@@ -287,7 +260,7 @@ InputDataUC7
 
 ##### Basic Flow
 
-1. 选择实体类型
+1. 选择环境
 
 ##### Alternative Flow
 
@@ -295,11 +268,11 @@ InputDataUC7
 
 #### Post-Condition
 
-包含选择实体的实体/关系图展示
+选定环境的知识图谱展示
 
 ------
 
-### 用例名称: _查看因果分析图_
+### 用例名称: 查看算法分析数据
 
 #### 用例编号
 
@@ -307,7 +280,7 @@ InputDataUC8
 
 #### Description
 
-该用例允许运维人员查看因果分析图
+该用例允许运维人员查看算法分析数据
 
 #### Participants
 
@@ -321,9 +294,7 @@ InputDataUC8
 
 ##### Basic Flow
 
-1. 上传数据集文件
-2. 选择因果搜索的前提条件
-3. 提交
+1. 选择KPI类型
 
 ##### Alternative Flow
 
@@ -331,39 +302,4 @@ InputDataUC8
 
 #### Post-Condition
 
-如果数据集符合要求，将展示因果分析图；如果数据集不符合要求，因果分析图展示不成功。
-
-------
-
-### 用例名称: _查看时间序列图_
-
-#### 用例编号
-
-InputDataUC9
-
-#### Description
-
-该用例允许运维人员查看时间序列图
-
-#### Participants
-
-运维人员
-
-#### Pre-condition 
-
-运维人员成功登入系统
-
-#### Process Flow
-
-##### Basic Flow
-
-1. 选择数据集
-2. 选择数据
-
-##### Alternative Flow
-
-1. 管理员可以在任意时刻退出系统
-
-#### Post-Condition
-
-数据随时间的走势图将展示
+选定KPI的性能变化曲线展示和该KPI的性能变化推理展示
