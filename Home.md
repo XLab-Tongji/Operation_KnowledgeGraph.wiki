@@ -14,7 +14,7 @@
 
 ## Algorithm Document
 
-- [KPI Analysis Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/性能指标分析文档/性能指标分析文档)
+- [KPI Analysis Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/性能指标分析文档)
 
 ## Learning Document
 
