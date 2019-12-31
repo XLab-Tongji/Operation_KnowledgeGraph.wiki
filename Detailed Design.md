@@ -2,51 +2,39 @@
 
 ## Process Flow Design （过程流设计）
 
-#### 用例: 上传 yaml 部署文件
-
-![uploadYaml](./images/detailed-design/sequence/seq_uploadYaml.png)
-
-#### 用例：上传 json 服务调用关系文件
+#### 用例：上传 json 文件
 
 ![uploadYaml](./images/detailed-design/sequence/seq_uploadJson.png)
 
-#### 用例：上传 csv 数据集文件
+#### 用例：添加新系统
 
 ![uploadYaml](./images/detailed-design/sequence/seq_uploadCsv.png)
 
-#### 用例：手工输入
 
-![uploadYaml](./images/detailed-design/sequence/seq_inputRelation.png)
 
 #### 用例：查看实体/关系信息
 
 ![uploadYaml](./images/detailed-design/sequence/seq_viewER.png)
 
-#### 用例：查看时间序列图
+#### 用例：查看kpi分析
 
-![uploadYaml](./images/detailed-design/sequence/seq_viewTimeSerial.png)
+![uploadYaml](./images/detailed-design/sequence/kpi.png)
 
 ## Class Design (类设计)
 
 ### Package Diagram
 
-![package](./images/detailed-design/class/package.png)
-
-### Overall
-
-![overall](images/detailed-design/class/cla_.png)
+![package](./images/detailed-design/class/package1.png)
 
 ### File Upload Module
 
+![cla_upload](images/detailed-design/class/cla_upload1.png)
 
-
-![cla_upload](images/detailed-design/class/cla_upload.png)
-
-### FileUploadController
+### FileController
 
 *controller*
 
-_public class **FileUploadController**_
+_public class **FileController**_
 
 The uploading file controller in the system.
 
