@@ -5,7 +5,7 @@
 - [Requirement Specification](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Requirement-Specification)
 - [High-level Design](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/High-level-Design)
 - [Detailed Design](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Detailed-Design)
-- [API Design](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Operation_KnowledgeGraph.pdf)
+- [API Design](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Operation_KnowledgeGraph)
 
 ## Deployment Document
 
