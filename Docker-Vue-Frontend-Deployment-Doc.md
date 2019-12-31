@@ -1,6 +1,6 @@
 # Docker-Vue 前端部署报告
 
-> 2018/10/16 梁琛
+> 2019/12/29 陈玉洁
 
 [TOC]
 
@@ -10,10 +10,6 @@
 
 * macOS X 10.13.6
 * Vue-cli 3.0 (Webpack 4)
-
-### Docker镜像制作
-
-* Ubuntu 16.04
 
 ## 详细步骤
 
@@ -29,9 +25,9 @@ npm run build
 
 * 如果打包成功，会在根目录下生成一个dist文件夹。
 
-### 2 制作镜像
+### 2 具体部署
 
-1. 将dist文件夹下的全部内容拷贝到任一目录 **(Optional)**
+1. 将dist文件夹下的全部内容拷贝到任一目录 **(Optional)**(front)
 2. 在同目录下创建 `Dockerfile`
 
 ```
@@ -52,37 +48,26 @@ COPY dist/  /usr/share/nginx/html/
 RUN /bin/bash -c 'echo init ok!!!'
 ```
 
-* 我使用ngix镜像作为基础镜像
+* 使用ngix镜像作为基础镜像
 
 3. 在同目录下创建 `default.conf`
 
 ```
 server {
     # 项目中定义的端口号
-        listen       8080;
-        server_name  localhost;
-    
-        #charset koi8-r;
-        #access_log  /var/log/nginx/log/host.access.log  main;
+        # listen       8080;
+        # server_name  localhost;
     
         location / {
             root   /usr/share/nginx/html;
+            try_files $uri $uri/ /index.html last;
             index  index.html index.htm;
         }
-    
-        location ^~/bbs/ {        
-            # rewrite ^/api/(.*)$ /$1 break;        
-            proxy_set_header   Host             $host;        
-            proxy_set_header   x-forwarded-for  $remote_addr;        
-            proxy_set_header   X-Real-IP        $remote_addr;        
-            proxy_pass http://10.0.1.37:8088;
+        
+        location @router {
+            rewrite ^.*$ /index.html last;
         }
     
-    
-        #error_page  404              /404.html;
-    
-        # redirect server error pages to the static page /50x.html
-        #
         error_page   500 502 503 504  /50x.html;
         location = /50x.html {
             root   html;
@@ -90,64 +75,57 @@ server {
 }
 ```
 
-* default.conf 文件内容错误不会导致镜像制作失败，但会导致制作出的镜像运行时闪退。如果出现了闪退问题，基本就是编辑错误。
+ ```
+location @router {
+            rewrite ^.*$ /index.html last;
+     }
+ ```
 
-* 
-
-* ```
-         location ^~/bbs/ {        
-             # rewrite ^/api/(.*)$ /$1 break;        
-             proxy_set_header   Host             $host;        
-             proxy_set_header   x-forwarded-for  $remote_addr;        
-             proxy_set_header   X-Real-IP        $remote_addr;        
-             proxy_pass http://10.0.1.37:8088;
-         }
-     ```
-  ```
-
-  * 这一段内容用于配置跨域代理路由。注意：只配置webpack的路由的话，发布后是不会再有路由的，因为是不同的服务器。需要重新配置nginx。
-
-### 3 发布镜像
-
-1. 注册一个Docker Hub账号
-
-2. 登录到自己的Docker Hub账号
-
-   `sudo docker login -u <用户名> -p <密码> -e <Email>` 
-
-   或不带参数，Docker命令行客户端会提示你输入用户名、密码和Email。
-
-3. 将容器保存到镜像中，输入命令：
-
-  ```
-   sudo docker commit containerID <用户名>/registry:[TAG]
-   ```
-
-   命令返回一串文本，这就是新提交的镜像ID。通过`docker images`命令，你可以看到创建了一个新的image。
-
-4. 发布到云端，输入命令：
-
-   ```
-   sudo docker push <用户名>/registry:[TAG]
-   ```
-
-   上传成功后，会输出：`Image successfully pushed`。
-
-### 4 使用镜像
-
-   ```
-docker pull <用户名>/registry:[TAG]
-```
-
-## 常见问题
-
-### npm run build 失败 Error: Cannot find module '../package.json' 
-
-* 更改项目目录后，需要删除 node_modules 文件夹下的全部内容，并重新 npm install
-
-### 生成的镜像运行时闪退
-
-* 能够生成就是Dockerfile没毛病，多半是修改的配置文件有错误。
-
+  * 这一段用于解决“Vue部署后刷新404"的错误
+4. 在上级目录下创建新文件夹 `proxy` 用于实现负载均衡和之后的路由转发
+5. 在 `proxy` 文件夹里添加Dockerfile
 
 ```
+FROM nginx:alpine
+RUN rm /etc/nginx/conf.d/*
+COPY proxy.conf /etc/nginx/conf.d/
+```
+
+6. `proxy.conf` 内容如下
+
+```
+server{
+    listen 8080;
+
+    resolver 127.0.0.11 valid=5s;
+
+    set $upstream http://front;
+
+    location / {
+        proxy_pass $upstream;
+    }
+#    location ~* ^/api(.*) {
+#       proxy_pass http://kg-backend:8080/kg/api$1;
+#   }
+}
+```
+
+```
+resolver 127.0.0.11 valid=5s;
+
+    set $upstream http://front;
+
+    location / {
+        proxy_pass $upstream;
+    }
+```
+
+- 这一段，在之后通过 `docker-compose scale front=n` 命令动态添加或删除容器的时候能够及时处理
+
+```
+#    location ~* ^/api(.*) {
+#       proxy_pass http://kg-backend:8080/kg/api$1;
+#   }
+```
+
+- 这一段负责路由的转发，当前还没有使用到
