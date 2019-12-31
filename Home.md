@@ -12,6 +12,10 @@
 - [Docker-Vue Frontend Deploy Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Docker-Vue-Frontend-Deployment-Doc)
 - [Docker BackEnd Deploy Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Docker-BackEnd-Deployment-Doc)
 
+## Algorithm Document
+
+- [KPI Analysis Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/性能指标分析文档/性能指标分析文档)
+
 ## Learning Document
 
 - [Docker Learning Doc](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Docker-Learning-Doc)
