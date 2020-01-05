@@ -46,47 +46,33 @@ The uploading file controller in the system.
 
 #### Methods
 
-> dealYamlFile
+> postType
 
-*public void dealYamlFile(File yaml, String systemName)*
+*public Map<String, Object> postType(HttpServletRequest request, HttpServletResponse response, @RequestParam("name") String name)*
 
-Deal the yaml format file.
-
-**returns**
-
-void
-
-**parameters**
-
-File yaml, String systemName
-
-> dealCsvFile
-
-*pubic void dealCsvFile(File csv, String systemName)*
-
-Deal the csv format file.
+Deal the system ontology file.
 
 **returns**
 
-void
+Map<String, Object>
 
 **parameters**
 
-File csv, String systemName
+HttpServletRequest request, HttpServletResponse response,String name
 
-> dealJsonFile
+> postSystem
 
-*pubic void dealJsonFile(File json, String systemName)*
+*public Map<String, Object> postSystem(HttpServletRequest request, HttpServletResponse response, String name,String type)*
 
-Deal the json format file.
+Deal system instance file.
 
 **returns**
 
-void
+Map<String, Object>
 
 **parameters**
 
-File json, String systemName
+HttpServletRequest request, HttpServletResponse response, String name,String type
 
 ------
 
@@ -107,33 +93,49 @@ The neo4j database controller in the system.
 
 #### Methods
 
-> addDeploymentNode
+> sendEvent
 
-*public int addDeploymentNode(String label, String  controllerPort, String name, String nameSpace, String image)*
+*public void sendEvent(String type,String time,String situation,String timeout,String command,String id)*
 
-Add deployment node.
-
-**returns**
-
-node ID
-
-**parameters**
-
-String label, String  controllerPort, String name, String nameSpace, String image
-
-> addContainertNode
-
-*public int addContainerNode(String label, String name, String volumeMount, ArrayList arrListAdd, ArrayList arrListDrop)*
-
-Add container node.
+add event node and then build the relationship between the event and the inject target node.
 
 **returns**
 
-node ID
+void
 
 **parameters**
 
-String label, String name, String volumeMount, ArrayList arrListAdd, ArrayList arrListDrop
+String type,String time,String situation,String timeout,String command,String id
+
+> fileupdate
+
+*public String fileupdate(HttpServletRequest request,HttpServletResponse response, MultipartFile file, String system)*
+
+update system file.
+
+**returns**
+
+file access path
+
+**parameters**
+
+HttpServletRequest request,HttpServletResponse response, MultipartFile file, String system
+
+#### Methods
+
+> importTtl
+
+*public void importTtl(String typePath, String systemPath)*
+
+import ttl file
+
+**returns**
+
+void
+
+**parameters**
+
+String typePath, String systemPath
 
 > addServiceNode
 
@@ -233,7 +235,7 @@ relation information
 
 String name, ArrayList\<String> arrList
 
-> getLable
+> getLabel
 
 *public HashMap<String, List<HasMap<String, Object>>> getLable(String label)*
 
@@ -377,48 +379,24 @@ String datasetName
 
 ------
 
-### RelationDAO
+### Neo4jDAO
 
 *DAO*
 
-_public class **RelationDAO**_
+_public class **Neo4jDAO**_
 
 The relation access object in the system.
 
 #### Methods
 
-> addRelation
+> getNodeAndLink
 
-*public HashMap<String, Object> addRelation(int, int, int, int)*
+* public Map getNodeAndLink(String systemName)*
 
-*public Boolean addRelation(String name, ArrayList<String> arrList)*
+**parameters**
 
-*public Map<String, Object> addRelation(int, int, String)*
+String systemName
 
-*public List<Map<String, Object>> getRelationsByLabel(String label)*
-
-Add relation.
+get all nodes and links in the neo4j database that related to the provided system node.
 
 ------
-
-### NodeDAO
-
-*DAO*
-
-_public class **NodeDAO**_
-
-The node access object in the system.
-
-#### Methods
-
-> addNode
-
-*public int addNode(String ... args)*
-
-*public int addNode(String, String, String, List, List)*
-
-Add node.
-
->getNodesByLabel
-
-*public List<Map<String, Object>> getNodesByLabel(String label)*
