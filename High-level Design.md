@@ -26,14 +26,21 @@
 
 ![image-20181112213111277](./images/algorithm-Display.png)
 
+## Architecture Context Diagram（系统环境表示）
+
+![business architecture](./images/ACD.png)
+
 ## Business Architecture (业务架构)
 
 ![business architecture](./images/BusinessArchitecture.png)
 
-
 ## Technology Architecture (技术架构)
 
 ![technology architecture](images/TechnologyArchitecture.png)
+
+## Architecture Design（架构设计）
+
+![architecture](./images/architecture.png)
 
 ## Deployment Topology (部署结构)
 
@@ -44,6 +51,8 @@
 ### Entity-Relation Design (实体-关系设计)
 
 ![](images/ER_Deploy.png)
+
+![mongo](./images/E-R Mongo Diagram.png)
 
 ### Database Design (数据库设计)
 
@@ -725,4 +734,3 @@ Get timestamp.
 }
 ```
 
-#### 

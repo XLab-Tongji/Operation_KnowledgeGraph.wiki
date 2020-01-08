@@ -26,6 +26,8 @@
 
 ![package](./images/detailed-design/class/package1.png)
 
+![class](./images/detailed-design/class/class.png)
+
 ### File Upload Module
 
 ![cla_upload](images/detailed-design/class/cla_upload1.png)
@@ -77,6 +79,8 @@ HttpServletRequest request, HttpServletResponse response, String name,String typ
 ------
 
 ### Neo4jController
+
+![package](./images/detailed-design/class/Neo4jController.png)
 
 *neo4jcontroller*
 
@@ -380,6 +384,8 @@ String datasetName
 ------
 
 ### Neo4jDAO
+
+![dao](./images/detailed-design/class/Neo4jDriver.png)
 
 *DAO*
 
